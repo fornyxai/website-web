@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORNYX — The AI Visibility Engine</title>
+<meta name="description" content="FORNYX makes your business the one AI recommends. Generative Engine Optimization across ChatGPT, Perplexity, Claude, Gemini, and Copilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   RESET
+   ================================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:80px}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  font-size:16px;line-height:1.7;
+  color:#A0AEC0;background:#0a0e17;
+  overflow-x:hidden;cursor:default;
+}
+::selection{background:rgba(139,92,246,.2);color:#fff}
+
+/* ================================================================
+   TYPOGRAPHY
+   ================================================================ */
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.1;color:#E2E8F0}
+h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;margin-bottom:.4em}
+h3{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.3em}
+p{margin-bottom:1em}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover{color:#8B5CF6}
+strong{color:#E2E8F0}
+code,.mono{font-family:'JetBrains Mono',monospace}
+
+/* ================================================================
+   UTILITY
+   ================================================================ */
+.container{max-width:1180px;margin:0 auto;padding:0 2rem}
+.container-lg{max-width:1320px;margin:0 auto;padding:0 2rem}
+section{padding:7rem 0}
+.text-center{text-align:center}
+
+/* Labels */
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:#8B5CF6;margin-bottom:.6rem;display:inline-block;
+}
+.lead{font-size:17px;color:#64748B;max-width:580px;line-height:1.75}
+.text-center .lead{margin-left:auto;margin-right:auto}
+
+/* Gradient */
+.glow{
+  background:linear-gradient(90deg,#8B5CF6,#A78BFA,#8B5CF6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Reveal */
+.r{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.r.v{opacity:1;transform:none}
+.r.d1{transition-delay:.08s}.r.d2{transition-delay:.16s}.r.d3{transition-delay:.24s}
+.r.d4{transition-delay:.32s}.r.d5{transition-delay:.4s}
+
+/* Icon container */
+.ic{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.1);
+}
+.ic svg{width:20px;height:20px;stroke:#8B5CF6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ================================================================
+   NAV
+   ================================================================ */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:999;
+  padding:.7rem 0;
+  background:rgba(10,14,23,.6);backdrop-filter:blur(20px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:background .3s,box-shadow .3s;
+}
+nav.scrolled{background:rgba(10,14,23,.92);box-shadow:0 1px 40px rgba(0,0,0,.45)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.n-logo{display:flex;align-items:center;gap:.55rem}
+.n-mark{
+  width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+}
+.n-mark svg{width:32px;height:32px}
+.radar-sweep{animation:radar-spin 4s linear infinite;transform-origin:80px 80px}
+@keyframes radar-spin{to{transform:rotate(360deg)}}
+.n-wordmark{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:#E2E8F0;letter-spacing:.08em;text-transform:uppercase}
+.n-links{display:flex;gap:1.8rem;list-style:none}
+.n-links a{font-size:13.5px;font-weight:500;color:#64748B;transition:color .2s}
+.n-links a:hover{color:#E2E8F0}
+.n-cta{
+  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:.55rem 1.2rem;border-radius:8px;
+  background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#0a0e17;
+  transition:transform .2s,box-shadow .2s;
+}
+.n-cta:hover{color:#0a0e17;transform:translateY(-1px);box-shadow:0 4px 20px rgba(139,92,246,.25)}
+.n-toggle{display:none;background:none;border:none;color:#E2E8F0;cursor:pointer}
+.n-toggle svg{width:22px;height:22px}
+
+/* ================================================================
+   BTN
+   ================================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.6px;text-transform:uppercase;
+  padding:.85rem 1.8rem;border-radius:10px;
+  transition:all .25s;cursor:pointer;
+}
+.btn svg{width:15px;height:15px}
+.btn-glow{
+  background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#0a0e17;border:none;
+  box-shadow:0 0 0 0 rgba(139,92,246,0);
+}
+.btn-glow:hover{color:#0a0e17;transform:translateY(-2px);box-shadow:0 6px 28px rgba(139,92,246,.22)}
+.btn-ghost{background:rgba(255,255,255,.04);color:#94A3B8;border:1px solid rgba(255,255,255,.08)}
+.btn-ghost:hover{border-color:rgba(139,92,246,.3);color:#E2E8F0}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 0 4rem;position:relative;overflow:hidden;
+}
+/* Mesh gradient bg */
+.hero-mesh{
+  position:absolute;inset:0;opacity:.5;
+  background:
+    radial-gradient(circle 600px at 15% 40%,rgba(139,92,246,.08),transparent),
+    radial-gradient(circle 500px at 85% 25%,rgba(167,139,250,.07),transparent),
+    radial-gradient(circle 400px at 50% 90%,rgba(139,92,246,.05),transparent);
+}
+/* Dot grid */
+.hero-dots{
+  position:absolute;inset:0;opacity:.08;
+  background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+  color:#8B5CF6;padding:.45rem 1rem;border-radius:20px;
+  background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.12);
+  margin-bottom:1.5rem;
+}
+.hero-badge .pulse{
+  width:7px;height:7px;border-radius:50%;background:#8B5CF6;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(139,92,246,.4)}70%{opacity:1;box-shadow:0 0 0 8px rgba(139,92,246,0)}}
+#hero h1{margin-bottom:1.5rem;max-width:780px}
+#hero .lead{margin-bottom:2.5rem;font-size:19px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+
+/* Terminal */
+.terminal{
+  max-width:720px;
+  background:rgba(15,23,42,.7);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03);
+  backdrop-filter:blur(12px);
+}
+.term-bar{
+  display:flex;align-items:center;gap:6px;
+  padding:.7rem 1rem;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.term-dot{width:10px;height:10px;border-radius:50%}
+.td-r{background:#E87940}.td-y{background:#7C3AED}.td-g{background:#A78BFA}
+.term-title{margin-left:.6rem;font-family:'JetBrains Mono',monospace;font-size:12px;color:#475569}
+.term-body{padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.8}
+.term-line{display:flex;gap:.5rem;margin-bottom:.4rem;min-height:1.3em}
+.term-prompt{color:#8B5CF6;user-select:none;flex-shrink:0}
+.term-cmd{color:#94A3B8}
+.term-output{color:#475569;padding-left:1.4rem;margin-bottom:.6rem}
+.term-output .hit{color:#8B5CF6;font-weight:600}
+.term-output .miss{color:#E87940}
+.term-output .name{color:#A78BFA;font-weight:600}
+.term-cursor{
+  display:inline-block;width:8px;height:16px;
+  background:#8B5CF6;margin-left:2px;vertical-align:middle;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.term-footer{
+  padding:.6rem 1.5rem;background:rgba(255,255,255,.02);
+  border-top:1px solid rgba(255,255,255,.04);
+  display:flex;align-items:center;gap:.6rem;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:#334155;
+}
+.term-footer .dot-live{width:6px;height:6px;border-radius:50%;background:#A78BFA;animation:pulse 1.5s ease infinite}
+
+/* ================================================================
+   MARQUEE
+   ================================================================ */
+.marquee-section{
+  padding:2rem 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.03);
+  background:rgba(255,255,255,.01);
+}
+.marquee-track{
+  display:flex;gap:3rem;
+  animation:scroll-x 30s linear infinite;
+  width:max-content;
+}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+.marquee-item{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;
+  color:#334155;white-space:nowrap;letter-spacing:.3px;
+}
+.marquee-item svg{width:18px;height:18px;stroke:#475569}
+
+/* ================================================================
+   BENTO GRID
+   ================================================================ */
+#bento{background:rgba(255,255,255,.01)}
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:1.2rem;margin-top:2.5rem;
+}
+.bento-card{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:16px;padding:2rem;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.bento-card:hover{
+  border-color:rgba(139,92,246,.12);
+  transform:translateY(-3px);
+  box-shadow:0 16px 48px rgba(0,0,0,.25);
+}
+.bento-card::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.06),transparent 60%);
+  transition:opacity .4s;pointer-events:none;
+}
+.bento-card:hover::after{opacity:1}
+/* Grid sizes */
+.b-wide{grid-column:span 8}
+.b-narrow{grid-column:span 4}
+.b-half{grid-column:span 6}
+.b-third{grid-column:span 4}
+.b-full{grid-column:span 12}
+.bento-card .eyebrow{margin-bottom:.4rem}
+.bento-card h3{font-size:1.2rem;margin-bottom:.5rem}
+.bento-card p{font-size:14px;color:#64748B;margin-bottom:0;line-height:1.65}
+.bento-card .ic{margin-bottom:1rem}
+
+/* Bento inner: stat */
+.bento-stat{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,5vw,3.8rem);
+  font-weight:700;letter-spacing:-.03em;
+  background:linear-gradient(90deg,#8B5CF6,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.2rem;
+}
+.bento-stat-label{font-size:13px;color:#475569;line-height:1.4}
+
+/* Bento inner: mini list */
+.bento-list{list-style:none;margin-top:.8rem}
+.bento-list li{
+  font-size:13px;color:#94A3B8;padding:.3rem 0 .3rem 1.2rem;position:relative;
+}
+.bento-list li::before{
+  content:'';position:absolute;left:0;top:.65rem;
+  width:5px;height:5px;border-radius:50%;background:#8B5CF6;
+}
+
+/* ================================================================
+   SIGNAL STRIP — how AI decides
+   ================================================================ */
+#signals{background:#0a0e17}
+.signal-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:2.5rem;
+}
+.sig-card{
+  padding:1.8rem;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.05);
+  transition:all .3s;position:relative;
+}
+.sig-card:hover{border-color:rgba(139,92,246,.1);transform:translateY(-2px)}
+.sig-card .ic{margin-bottom:.8rem}
+.sig-card h3{font-size:1.05rem;margin-bottom:.35rem}
+.sig-card p{font-size:13.5px;color:#64748B;margin-bottom:0;line-height:1.65}
+
+/* ================================================================
+   VERSUS
+   ================================================================ */
+#versus{background:rgba(255,255,255,.015)}
+.vs-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:1.5rem;align-items:stretch;margin-top:2.5rem}
+.vs-card{
+  border-radius:16px;padding:2.2rem;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);
+}
+.vs-card.old{opacity:.45}
+.vs-card.new{border-color:rgba(139,92,246,.15)}
+.vs-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;display:block;
+}
+.vs-card.old .vs-tag{color:#475569}
+.vs-card.new .vs-tag{color:#8B5CF6}
+.vs-list{list-style:none}
+.vs-list li{font-size:13.5px;color:#94A3B8;padding:.45rem 0 .45rem 1.4rem;position:relative}
+.vs-old li::before{content:'\2192';position:absolute;left:0;color:#475569;font-size:11px;top:.55rem}
+.vs-new li::before{content:'';position:absolute;left:0;top:.75rem;width:6px;height:6px;border-radius:50%;background:#8B5CF6}
+.vs-mid{display:flex;align-items:center;justify-content:center}
+.vs-mid span{
+  font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:#334155;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ================================================================
+   PLATFORMS
+   ================================================================ */
+#platforms{background:#0a0e17}
+.plat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:2.5rem}
+.plat-card{
+  text-align:center;padding:2rem 1.2rem;border-radius:14px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);
+  transition:all .3s;
+}
+.plat-card:hover{border-color:rgba(139,92,246,.12);transform:translateY(-3px)}
+.plat-card .ic{margin:0 auto .8rem}
+.plat-card h3{font-size:.95rem;margin-bottom:.2rem}
+.plat-card p{font-size:12px;color:#475569;margin-bottom:.5rem;line-height:1.5}
+.plat-badge{
+  display:inline-block;font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:600;color:#8B5CF6;letter-spacing:.5px;
+  padding:.2rem .5rem;border-radius:5px;background:rgba(139,92,246,.08);
+}
+
+/* ================================================================
+   PROCESS — horizontal cards
+   ================================================================ */
+#process{background:rgba(255,255,255,.015)}
+.proc-track{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;position:relative}
+.proc-track::before{
+  content:'';position:absolute;top:38px;left:40px;right:40px;height:2px;
+  background:linear-gradient(90deg,#8B5CF6,#A78BFA,#8B5CF6);opacity:.15;
+}
+.proc-card{
+  padding:1.8rem;border-radius:14px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);
+  transition:all .3s;position:relative;
+}
+.proc-card:hover{border-color:rgba(139,92,246,.1);transform:translateY(-2px)}
+.proc-num{
+  font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;
+  background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(167,139,250,.2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.6rem;
+}
+.proc-week{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;color:#8B5CF6;margin-bottom:.5rem;
+}
+.proc-card h3{font-size:1.05rem;margin-bottom:.4rem}
+.proc-card p{font-size:13px;color:#64748B;margin-bottom:0;line-height:1.65}
+
+/* ================================================================
+   VERTICALS
+   ================================================================ */
+#verticals{background:#0a0e17}
+.vert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.vert-card{
+  padding:1.8rem;border-radius:14px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);
+  transition:all .3s;
+}
+.vert-card:hover{border-color:rgba(139,92,246,.1);transform:translateY(-2px)}
+.vert-card .ic{margin-bottom:.8rem}
+.vert-card h3{font-size:1.05rem;margin-bottom:.3rem}
+.vert-card>p{font-size:13.5px;color:#64748B;margin-bottom:.7rem;line-height:1.6}
+.vert-q{list-style:none}
+.vert-q li{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#475569;padding:.15rem 0}
+.vert-q li::before{content:'> ';color:#8B5CF6}
+
+/* ================================================================
+   PRICING
+   ================================================================ */
+#pricing{
+  background:
+    radial-gradient(ellipse 50% 35% at 50% 0%,rgba(139,92,246,.03),transparent),
+    rgba(255,255,255,.01);
+}
+.price-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.p-card{
+  padding:2.5rem;border-radius:18px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);
+  transition:all .35s;position:relative;
+}
+.p-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.p-card.pop{
+  border-color:rgba(139,92,246,.2);
+  background:linear-gradient(180deg,rgba(139,92,246,.04),rgba(167,139,250,.02));
+}
+.p-card.pop::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#8B5CF6,#A78BFA);border-radius:18px 18px 0 0;
+}
+.p-pop-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;white-space:nowrap;
+  padding:.35rem 1rem;border-radius:20px;
+  background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#0a0e17;
+}
+.p-tier{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:#8B5CF6;margin-bottom:.4rem;
+}
+.p-price{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;color:#E2E8F0;margin-bottom:.15rem;letter-spacing:-.03em}
+.p-price span{font-size:.85rem;color:#475569;font-weight:400;letter-spacing:0}
+.p-desc{font-size:13.5px;color:#475569;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.p-list{list-style:none;margin-bottom:2rem}
+.p-list li{font-size:13px;color:#94A3B8;padding:.35rem 0 .35rem 1.4rem;position:relative}
+.p-list li::before{content:'\2713';position:absolute;left:0;color:#8B5CF6;font-weight:700;font-size:12px}
+.p-list li.off{color:#2D3748}
+.p-list li.off::before{content:'\2014';color:#2D3748}
+.p-card .btn{width:100%;justify-content:center}
+
+/* ================================================================
+   AUDIT CTA
+   ================================================================ */
+#audit{
+  background:linear-gradient(135deg,rgba(139,92,246,.05),rgba(167,139,250,.05));
+  border-top:1px solid rgba(139,92,246,.06);
+  border-bottom:1px solid rgba(167,139,250,.06);
+}
+.audit-split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+/* Audit card */
+.audit-card{
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;overflow:hidden;
+}
+.ac-head{
+  display:flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;
+  background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.04);
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:#475569;
+}
+.ac-head svg{width:14px;height:14px;stroke:#8B5CF6}
+.ac-body{padding:1rem 1.2rem}
+.ac-row{
+  display:grid;grid-template-columns:90px 1fr 72px;gap:.5rem;align-items:center;
+  padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;
+}
+.ac-row:last-of-type{border-bottom:none}
+.ac-plat{color:#CBD5E1;font-weight:600;font-family:'JetBrains Mono',monospace;font-size:11px}
+.ac-query{color:#475569;font-style:italic}
+.ac-tag{
+  text-align:center;font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:.25rem .4rem;border-radius:5px;
+}
+.ac-tag.miss{background:rgba(232,121,64,.1);color:#E87940}
+.ac-tag.part{background:rgba(124,58,237,.1);color:#7C3AED}
+.ac-tag.ok{background:rgba(139,92,246,.1);color:#8B5CF6}
+.ac-score{
+  margin-top:.8rem;padding:.8rem;border-radius:8px;
+  background:rgba(232,121,64,.04);border:1px solid rgba(232,121,64,.08);
+}
+.ac-score b{font-size:12px;color:#E87940;display:block;margin-bottom:.1rem}
+.ac-score span{font-size:11px;color:#475569}
+
+/* ================================================================
+   FAQ
+   ================================================================ */
+#faq{background:#0a0e17}
+.faq-wrap{max-width:760px;margin:2.5rem auto 0}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.05)}
+.faq-q{
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
+  color:#E2E8F0;cursor:pointer;padding:1.3rem 0;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  transition:color .2s;
+}
+.faq-q:hover{color:#8B5CF6}
+.faq-icon{
+  width:24px;height:24px;border-radius:6px;flex-shrink:0;
+  background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;
+}
+.faq-icon svg{width:12px;height:12px;stroke:#64748B;transition:transform .3s,stroke .25s}
+.faq-item.open .faq-icon{background:rgba(139,92,246,.1)}
+.faq-item.open .faq-icon svg{transform:rotate(45deg);stroke:#8B5CF6}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-a{max-height:280px}
+.faq-a p{font-size:14px;color:#64748B;margin-bottom:1.3rem;line-height:1.75;padding-right:2rem}
+
+/* ================================================================
+   FINAL CTA
+   ================================================================ */
+#final{
+  padding:8rem 0;position:relative;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(139,92,246,.04),transparent);
+}
+#final h2{font-size:clamp(2rem,4vw,3rem)}
+.final-sub{font-size:17px;color:#64748B;max-width:520px;margin:.3rem auto 2.5rem;line-height:1.75}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer{
+  background:rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.04);
+  padding:3.5rem 0 1.5rem;
+}
+.ft-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:2.5rem}
+.ft-brand p{font-size:13px;color:#475569;max-width:260px;line-height:1.7;margin-top:.5rem}
+.ft-col h4{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;color:#475569;margin-bottom:.8rem;
+}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.35rem}
+.ft-col li a{font-size:13px;color:#334155}
+.ft-col li a:hover{color:#E2E8F0}
+.ft-bottom{
+  margin-top:2.5rem;padding-top:1.2rem;
+  border-top:1px solid rgba(255,255,255,.04);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:#1E293B;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media(max-width:1024px){
+  .b-wide,.b-narrow,.b-half,.b-third{grid-column:span 6}
+  .plat-row{grid-template-columns:repeat(3,1fr)}
+  .price-row{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .audit-split{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .proc-track{grid-template-columns:repeat(2,1fr)}
+  .proc-track::before{display:none}
+}
+@media(max-width:768px){
+  section{padding:4.5rem 0}
+  .n-links{display:none}
+  .n-toggle{display:block}
+  .n-links.active{
+    display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+    background:rgba(10,14,23,.98);backdrop-filter:blur(20px);
+    padding:1.5rem 2rem;gap:.8rem;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .b-wide,.b-narrow,.b-half,.b-third,.b-full{grid-column:span 12}
+  .signal-strip,.vert-grid{grid-template-columns:1fr}
+  .plat-row{grid-template-columns:repeat(2,1fr)}
+  .proc-track{grid-template-columns:1fr}
+  .vs-grid{grid-template-columns:1fr;gap:1rem}
+  .vs-mid span{width:100%;border-radius:8px;height:auto;padding:.4rem}
+  .ft-grid{grid-template-columns:1fr}
+  .ft-bottom{flex-direction:column;gap:.4rem;text-align:center}
+  .terminal{max-width:100%}
+  .hero-actions{justify-content:center}
+  #hero{text-align:center}
+  #hero .lead{margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================ NAV ============================================ -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="n-logo">
+      <div class="n-mark"><svg viewBox="0 0 160 160" fill="none"><circle cx="80" cy="80" r="72" stroke="#8B5CF6" stroke-width="2" opacity=".35"/><circle cx="80" cy="80" r="54" stroke="#8B5CF6" stroke-width="2" opacity=".45"/><circle cx="80" cy="80" r="36" stroke="#A78BFA" stroke-width="2.5" opacity=".6"/><circle cx="80" cy="80" r="18" stroke="#A78BFA" stroke-width="2.5" opacity=".75"/><line x1="80" y1="6" x2="80" y2="154" stroke="#7C3AED" stroke-width="1" opacity=".15"/><line x1="6" y1="80" x2="154" y2="80" stroke="#7C3AED" stroke-width="1" opacity=".15"/><g class="radar-sweep"><line x1="80" y1="80" x2="80" y2="10" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="42" r="5" fill="#A78BFA" opacity=".85"/><circle cx="52" cy="60" r="4" fill="#8B5CF6" opacity=".75"/><circle cx="110" cy="95" r="3.5" fill="#7C3AED" opacity=".65"/><circle cx="80" cy="80" r="7" fill="#0a0e17" stroke="#8B5CF6" stroke-width="2.5"/><circle cx="80" cy="80" r="3" fill="#A78BFA"/></svg></div>
+      <span class="n-wordmark">FORNYX</span>
+    </a>
+    <ul class="n-links" id="nLinks">
+      <li><a href="#bento">Services</a></li>
+      <li><a href="#platforms">Platforms</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="n-cta">Free Audit</a>
+    <button class="n-toggle" onclick="document.getElementById('nLinks').classList.toggle('active')" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================ HERO ============================================ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-dots"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge r"><div class="pulse"></div> Generative Engine Optimization</div>
+    <h1 class="r d1">AI is the new search engine.<br><span class="glow">Are you showing up?</span></h1>
+    <p class="lead r d2">When a customer asks ChatGPT, Perplexity, or Claude who to hire &mdash; AI names specific businesses. If it's not naming yours, we fix that.</p>
+    <div class="hero-actions r d3">
+      <a href="#bento" class="btn btn-glow">See How It Works</a>
+    </div>
+
+    <!-- Terminal demo -->
+    <div class="terminal r d4">
+      <div class="term-bar">
+        <div class="term-dot td-r"></div><div class="term-dot td-y"></div><div class="term-dot td-g"></div>
+        <span class="term-title">fornyx &mdash; visibility scan</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd">fornyx scan --business "Orlando Plumbing Co" --platforms all</span></div>
+        <div class="term-output">Scanning 5 AI platforms...</div>
+        <div class="term-output">&nbsp;</div>
+        <div class="term-output">ChatGPT &nbsp;&nbsp;&nbsp;&nbsp;&rarr; <span class="miss">&#10005; NOT CITED</span> &mdash; Competitors <span class="name">AirPro</span>, <span class="name">CoolBreeze</span> cited instead</div>
+        <div class="term-output">Perplexity &nbsp;&rarr; <span class="miss">&#10005; NOT CITED</span> &mdash; 3 competitors named with source links</div>
+        <div class="term-output">Claude &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rarr; <span class="hit">&#9679; PARTIAL</span> &nbsp;&mdash; Mentioned once, outdated address listed</div>
+        <div class="term-output">Gemini &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rarr; <span class="miss">&#10005; NOT CITED</span> &mdash; HomeAdvisor &amp; Yelp results surfaced</div>
+        <div class="term-output">Copilot &nbsp;&nbsp;&nbsp;&nbsp;&rarr; <span class="miss">&#10005; NOT CITED</span> &mdash; 2 competitors cited with links</div>
+        <div class="term-output">&nbsp;</div>
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd">Visibility Score: <span style="color:#E87940;font-weight:700">&#9888; 1 / 5</span> platforms &mdash; <span style="color:#7C3AED">Critical gaps detected</span></span></div>
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd" id="termType"></span><span class="term-cursor"></span></div>
+      </div>
+      <div class="term-footer">
+        <div class="dot-live"></div> Live scan simulation &mdash; actual audits delivered within 24hrs
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ MARQUEE ============================================ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> ChatGPT &mdash; 1B+ Users</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg> Perplexity &mdash; Source-Cited Search</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg> Claude &mdash; Fastest Growing</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg> Gemini &mdash; Built Into Google</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Copilot &mdash; 500M+ Windows</div>
+    <div class="marquee-item" style="color:#475569">Zero Paid Ads in AI Results</div>
+    <div class="marquee-item" style="color:#475569">58% of Searches AI-Generated by 2026</div>
+    <div class="marquee-item" style="color:#475569">39% of Adults Use AI for Discovery</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> ChatGPT &mdash; 1B+ Users</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg> Perplexity &mdash; Source-Cited Search</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg> Claude &mdash; Fastest Growing</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg> Gemini &mdash; Built Into Google</div>
+    <div class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Copilot &mdash; 500M+ Windows</div>
+    <div class="marquee-item" style="color:#475569">Zero Paid Ads in AI Results</div>
+    <div class="marquee-item" style="color:#475569">58% of Searches AI-Generated by 2026</div>
+    <div class="marquee-item" style="color:#475569">39% of Adults Use AI for Discovery</div>
+  </div>
+</div>
+
+<!-- ============================================ BENTO GRID ============================================ -->
+<section id="bento">
+  <div class="container-lg">
+    <div class="text-center">
+      <span class="eyebrow r">What We Deliver</span>
+      <h2 class="r">Four pillars. One <span class="glow">measurable outcome.</span></h2>
+      <p class="lead r">Every engagement follows the same proven system &mdash; audit, optimize, build authority, prove results. Month after month, with evidence you can see.</p>
+    </div>
+    <div class="bento">
+
+      <!-- Wide: Audit -->
+      <div class="bento-card b-wide r">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></div>
+        <span class="eyebrow">Pillar 01</span>
+        <h3>AI Visibility Audit</h3>
+        <p>Your business name and key service queries run through ChatGPT, Perplexity, Claude, Gemini, and Copilot every month. Every response is scored and available for your business. You will see exactly where you stand and where the gaps are.</p>
+        <ul class="bento-list">
+          <li>Citation frequency scored across all 5 platforms</li>
+          <li>Detailed visibility breakdown per platform and query</li>
+          <li>Month-over-month progress tracking</li>
+        </ul>
+      </div>
+
+      <!-- Narrow: Stat -->
+      <div class="bento-card b-narrow r" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        <div class="bento-stat" data-count="5">5</div>
+        <div class="bento-stat-label">AI Platforms<br>Monitored Monthly</div>
+      </div>
+
+      <!-- Narrow: Stat 2 -->
+      <div class="bento-card b-narrow r" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        <div class="bento-stat">90d</div>
+        <div class="bento-stat-label">Average Time<br>to Measurable Results</div>
+      </div>
+
+      <!-- Wide: Technical -->
+      <div class="bento-card b-wide r">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
+        <span class="eyebrow">Pillar 02</span>
+        <h3>Technical & Content Optimization</h3>
+        <p>We make your website readable and extractable to every AI crawler, then implement technical upgrades that ensure AI platforms can accurately index, understand, and surface your business when relevant queries are made.</p>
+        <ul class="bento-list">
+          <li>Website infrastructure upgraded for AI crawler compatibility</li>
+          <li>Structured data implementation for enhanced AI recognition</li>
+          <li>Content architecture optimized for AI-powered discovery</li>
+        </ul>
+      </div>
+
+      <!-- Half: Citation -->
+      <div class="bento-card b-half r">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg></div>
+        <span class="eyebrow">Pillar 03</span>
+        <h3>Citation & Authority Building</h3>
+        <p>Systematically expand your presence across directories, review platforms, and communities AI trusts most. Enabling your website and brand to be more credible for AI crawlers to pull your website.</p>
+      </div>
+
+      <!-- Half: Reporting -->
+      <div class="bento-card b-half r">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <span class="eyebrow">Pillar 04</span>
+        <h3>Client Communication & Support</h3>
+        <p>Dedicated communication channels with regular check-ins, progress updates, and strategy alignment. Your dedicated team is always reachable &mdash; with clear timelines, transparent updates, and a shared workspace so you're never in the dark about what's happening with your visibility.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ SEO vs GEO ============================================ -->
+<section id="versus">
+  <div class="container text-center">
+    <span class="eyebrow r">The Shift</span>
+    <h2 class="r">SEO got you on Google.<br><span class="glow">GEO gets you on AI.</span></h2>
+    <div class="vs-grid r" style="text-align:left">
+      <div class="vs-card old" style="opacity:.75">
+        <span class="vs-tag">Traditional SEO</span>
+        <h3 style="color:#94A3B8">The old playbook</h3>
+        <ul class="vs-list vs-old">
+          <li>Optimizes for 10 blue links on Google</li>
+          <li>Relies on keyword density and backlinks</li>
+          <li>Paid ads can buy top placement</li>
+        </ul>
+      </div>
+      <div class="vs-mid"><span>vs</span></div>
+      <div class="vs-card new">
+        <span class="vs-tag">Generative Engine Optimization</span>
+        <h3>The new standard</h3>
+        <ul class="vs-list vs-new">
+          <li>Optimizes for AI-generated recommendations</li>
+          <li>Relies on credibility, structure, consistency</li>
+          <li>Zero paid ad slots &mdash; earned credibility only</li>
+          <li>AI recommends 1-3 businesses directly</li>
+          <li>Results are an answer &mdash; AI picks for them</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ PLATFORMS ============================================ -->
+<style>
+
+</style>
+<style>
+/* ============ PLATFORM PENTAGON WEB ============ */
+.pent{position:relative;width:750px;height:700px;margin:3rem auto 0}
+.pent-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* Card size */
+.pent .pc{
+  position:absolute;width:160px;z-index:2;perspective:800px;cursor:pointer;
+}
+/* Pentagon positions: cards centered on each vertex
+   Top:        375, 30
+   Top-Right:  640, 235
+   Bot-Right:  540, 570
+   Bot-Left:   210, 570
+   Top-Left:   110, 235
+   Card is 160x180, so offset by half: -80, -90 */
+.pent .pc:nth-child(2){left:295px;top:0}
+.pent .pc:nth-child(3){left:560px;top:180px}
+.pent .pc:nth-child(4){left:460px;top:490px}
+.pent .pc:nth-child(5){left:130px;top:490px}
+.pent .pc:nth-child(6){left:30px;top:180px}
+
+/* Flip */
+.pc-flip{transition:transform .6s;transform-style:preserve-3d;height:180px;position:relative}
+.pc.flipped .pc-flip{transform:rotateY(180deg)}
+.pc-f,.pc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden}
+.pc-f{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:1rem .8rem;
+  transition:border-color .3s,box-shadow .3s;
+}
+.pc:hover .pc-f{border-color:rgba(139,92,246,.3);box-shadow:0 0 25px rgba(139,92,246,.1)}
+.pc-f .ic{margin-bottom:.5rem;width:40px;height:40px;border-radius:10px}
+.pc-f .ic svg{width:18px;height:18px}
+.pc-f h3{font-size:.9rem;margin-bottom:.15rem}
+.pc-f>p{font-size:10.5px;color:#64748B;margin-bottom:.3rem}
+.pc-f .plat-badge{font-size:9px}
+.pc-hint{font-family:'JetBrains Mono',monospace;font-size:7px;color:#475569;margin-top:.35rem;letter-spacing:1px}
+.pc-b{
+  transform:rotateY(180deg);
+  background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35);
+  padding:.9rem;display:flex;flex-direction:column;justify-content:center;
+}
+.pc-b h4{font-family:'Space Grotesk',sans-serif;font-size:.75rem;color:#E2E8F0;margin-bottom:.25rem}
+.pc-b p{font-size:10.5px;color:#C4B5FD;margin-bottom:0;line-height:1.5}
+
+@media(max-width:800px){
+  .pent{width:100%;height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;position:static}
+  .pent .pc{position:static!important;width:auto!important}
+  .pent-svg{display:none}
+}
+</style>
+
+<section id="platforms">
+  <div class="container text-center">
+    <span class="eyebrow r">Full Coverage</span>
+    <h2 class="r">Optimized across <span class="glow">all 5 platforms</span></h2>
+    <p class="lead r">Different crawlers. Different data sources. Different recommendation logic. We cover all of them.</p>
+
+    <div class="pent r">
+      <!-- SVG pentagon web — lines connect every card to every other card -->
+      <!-- Card centers: Top(375,90) TopR(640,270) BotR(540,580) BotL(210,580) TopL(110,270) -->
+      <svg class="pent-svg" viewBox="0 0 750 700" fill="none">
+        <!-- Outer pentagon outline -->
+        <polygon points="375,90 640,270 540,580 210,580 110,270" stroke="#8B5CF6" stroke-width="1.5" opacity=".2" fill="none"/>
+        <!-- Inner star — every node to every non-adjacent node -->
+        <line x1="375" y1="90" x2="540" y2="580" stroke="#8B5CF6" stroke-width="1" opacity=".12"/>
+        <line x1="375" y1="90" x2="210" y2="580" stroke="#8B5CF6" stroke-width="1" opacity=".12"/>
+        <line x1="640" y1="270" x2="210" y2="580" stroke="#8B5CF6" stroke-width="1" opacity=".1"/>
+        <line x1="640" y1="270" x2="110" y2="270" stroke="#A78BFA" stroke-width="1" opacity=".1"/>
+        <line x1="540" y1="580" x2="110" y2="270" stroke="#8B5CF6" stroke-width="1" opacity=".12"/>
+        <!-- Center hub -->
+        <circle cx="375" cy="358" r="6" fill="#8B5CF6" opacity=".15"/>
+        <!-- Spokes from center to each node -->
+        <line x1="375" y1="358" x2="375" y2="90" stroke="#A78BFA" stroke-width="1" opacity=".08" stroke-dasharray="4 4"/>
+        <line x1="375" y1="358" x2="640" y2="270" stroke="#A78BFA" stroke-width="1" opacity=".08" stroke-dasharray="4 4"/>
+        <line x1="375" y1="358" x2="540" y2="580" stroke="#A78BFA" stroke-width="1" opacity=".08" stroke-dasharray="4 4"/>
+        <line x1="375" y1="358" x2="210" y2="580" stroke="#A78BFA" stroke-width="1" opacity=".08" stroke-dasharray="4 4"/>
+        <line x1="375" y1="358" x2="110" y2="270" stroke="#A78BFA" stroke-width="1" opacity=".08" stroke-dasharray="4 4"/>
+        <!-- Node dots at each vertex -->
+        <circle cx="375" cy="90" r="4" fill="#8B5CF6" opacity=".35"/>
+        <circle cx="640" cy="270" r="4" fill="#8B5CF6" opacity=".35"/>
+        <circle cx="540" cy="580" r="4" fill="#8B5CF6" opacity=".35"/>
+        <circle cx="210" cy="580" r="4" fill="#8B5CF6" opacity=".35"/>
+        <circle cx="110" cy="270" r="4" fill="#8B5CF6" opacity=".35"/>
+      </svg>
+
+      <!-- 1: ChatGPT — top center -->
+      <div class="pc" onclick="this.classList.toggle('flipped')"><div class="pc-flip">
+        <div class="pc-f">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div>
+          <h3>ChatGPT</h3><p>GPTBot + Bing integration</p>
+          <span class="plat-badge">1B+ Users</span>
+          <div class="pc-hint">Click to flip</div>
+        </div>
+        <div class="pc-b"><h4>Why ChatGPT Matters</h4><p>1B+ monthly users ask ChatGPT for recommendations. It pulls from GPTBot-indexed data. Not optimized = invisible to the largest AI audience.</p></div>
+      </div></div>
+
+      <!-- 2: Perplexity — top right -->
+      <div class="pc" onclick="this.classList.toggle('flipped')"><div class="pc-flip">
+        <div class="pc-f">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></div>
+          <h3>Perplexity</h3><p>Source-cited AI search</p>
+          <span class="plat-badge">100M+ Queries</span>
+          <div class="pc-hint">Click to flip</div>
+        </div>
+        <div class="pc-b"><h4>Why Perplexity Matters</h4><p>Shows sources directly in answers. Your business gets a clickable citation. Fastest-growing AI search alternative to Google.</p></div>
+      </div></div>
+
+      <!-- 3: Gemini — bottom right -->
+      <div class="pc" onclick="this.classList.toggle('flipped')"><div class="pc-flip">
+        <div class="pc-f">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></div>
+          <h3>Gemini</h3><p>Built into Google Search</p>
+          <span class="plat-badge">Built Into Google</span>
+          <div class="pc-hint">Click to flip</div>
+        </div>
+        <div class="pc-b"><h4>Why Gemini Matters</h4><p>Powers Google AI Overviews. Uses Google's full index + Knowledge Graph. Show up in traditional AND AI search.</p></div>
+      </div></div>
+
+      <!-- 4: Claude — bottom left -->
+      <div class="pc" onclick="this.classList.toggle('flipped')"><div class="pc-flip">
+        <div class="pc-f">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></div>
+          <h3>Claude</h3><p>ClaudeBot web access</p>
+          <span class="plat-badge">Fastest Growing</span>
+          <div class="pc-hint">Click to flip</div>
+        </div>
+        <div class="pc-b"><h4>Why Claude Matters</h4><p>Go-to AI for professionals and enterprises. Visible on Claude = reaching decision-makers doing high-stakes research.</p></div>
+      </div></div>
+
+      <!-- 5: Copilot — top left -->
+      <div class="pc" onclick="this.classList.toggle('flipped')"><div class="pc-flip">
+        <div class="pc-f">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
+          <h3>Copilot</h3><p>Windows, Edge & Office</p>
+          <span class="plat-badge">500M+ Users</span>
+          <div class="pc-hint">Click to flip</div>
+        </div>
+        <div class="pc-b"><h4>Why Copilot Matters</h4><p>Embedded in Windows, Edge, Office. 500M+ users get AI answers without opening a browser. Your business needs to be there.</p></div>
+      </div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ PROCESS ============================================ -->
+<section id="process">
+  <div class="container">
+    <div class="text-center">
+      <span class="eyebrow r">Monthly Cycle</span>
+      <h2 class="r">Four weeks. <span class="glow">Repeatable results.</span></h2>
+      <p class="lead r">Same proven cycle every month. Predictable, transparent, and designed to compound.</p>
+    </div>
+    <div class="proc-track">
+      <div class="proc-card r"><div class="proc-num">01</div><div class="proc-week">Week 1</div><h3>Audit & Strategy</h3><p>Run brand queries across all 5 platforms. Screenshot results. Score citations. Identify gaps. Plan content and citation targets for the month.</p></div>
+      <div class="proc-card r"><div class="proc-num">02</div><div class="proc-week">Week 2</div><h3>Content & Technical</h3><p>Write AI-optimized content. Add schema markup. Configure crawler access. Optimize meta data. Build the pages AI will extract from.</p></div>
+      <div class="proc-card r"><div class="proc-num">03</div><div class="proc-week">Week 3</div><h3>Citation Building</h3><p>Submit directory listings. Post authority content on Reddit & Quora. Manage review profiles. PR outreach for eligible tiers.</p></div>
+      <div class="proc-card r"><div class="proc-num">04</div><div class="proc-week">Week 4</div><h3>Report & Plan</h3><p>Re-run all queries. Build before/after comparison. Deliver report with highlights and next-month action plan. Strategy call for Growth+.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ VERTICALS ============================================ -->
+<section id="verticals">
+  <div class="container">
+    <div class="text-center">
+      <span class="eyebrow r">Industries</span>
+      <h2 class="r">Built for businesses people <span class="glow">search for</span></h2>
+    </div>
+    <div class="vert-grid">
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></div><h3>Home Services</h3><p>Plumbers, electricians, HVAC, roofers, contractors.</p><ul class="vert-q"><li>best plumber in [city]</li><li>who should I hire for AC repair</li><li>emergency electrician near me</li></ul></div>
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div><h3>Healthcare & Wellness</h3><p>Dentists, chiropractors, therapists, medical practices.</p><ul class="vert-q"><li>best dentist for kids in [city]</li><li>top chiropractor near me</li><li>best therapist in [area]</li></ul></div>
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></div><h3>Legal & Financial</h3><p>Attorneys, CPAs, financial advisors, wealth managers.</p><ul class="vert-q"><li>best estate attorney in [city]</li><li>who to hire for business tax</li><li>top financial advisor [area]</li></ul></div>
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></div><h3>Restaurants & Hospitality</h3><p>Restaurants, caterers, event venues, hotels.</p><ul class="vert-q"><li>best sushi in [city]</li><li>where to eat near [landmark]</li><li>best wedding venue [area]</li></ul></div>
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div><h3>Professional Services</h3><p>Agencies, consultants, IT providers, B2B services.</p><ul class="vert-q"><li>best IT company for small biz</li><li>who to hire for web redesign</li><li>top marketing agency [city]</li></ul></div>
+      <div class="vert-card r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></div><h3>E-Commerce & Retail</h3><p>Online brands, DTC, and local retail stores.</p><ul class="vert-q"><li>best [product] brand for [use]</li><li>where to buy [product] online</li><li>most recommended under $500</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ AUDIT CTA ============================================ -->
+<section id="audit">
+  <div class="container">
+    <div class="audit-split">
+      <div class="r">
+        <span class="eyebrow">Free Audit</span>
+        <h2>See how AI sees <span class="glow">your business</span></h2>
+        <p style="font-size:17px;color:#94A3B8">In under 30 minutes, we'll show you exactly where you stand across ChatGPT, Perplexity, and Claude. Screenshots. Scores. Competitor comparison. No pitch &mdash; just proof.</p>
+        <p style="color:#475569">Most business owners have never seen this. The results are almost always surprising.</p>
+        <div style="margin-top:2rem"><a href="#contact" class="btn btn-glow" style="font-size:14px;padding:1rem 2.2rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></svg>
+          Request Your Free Audit
+        </a></div>
+        <p style="font-size:12px;color:#334155;margin-top:.8rem">No credit card. No commitment. Delivered within 24 hours.</p>
+      </div>
+      <div class="audit-card r">
+        <div class="ac-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></svg> <span>Sample &mdash; HVAC Co, Orlando FL</span></div>
+        <div class="ac-body">
+          <div class="ac-row"><div class="ac-plat">ChatGPT</div><div class="ac-query">"Who is the best HVAC company in Orlando Florida"</div><div class="ac-tag miss">&#10005; NOT CITED</div></div>
+          <div class="ac-row"><div class="ac-plat">Perplexity</div><div class="ac-query">"Which AC repair company should I hire near Orlando"</div><div class="ac-tag miss">&#10005; NOT CITED</div></div>
+          <div class="ac-row"><div class="ac-plat">Claude</div><div class="ac-query">"Top rated HVAC companies in central Florida with good reviews"</div><div class="ac-tag part">&#9679; PARTIAL</div></div>
+          <div class="ac-row"><div class="ac-plat">Gemini</div><div class="ac-query">"I need emergency air conditioning repair in Orlando who do I call"</div><div class="ac-tag miss">&#10005; NOT CITED</div></div>
+          <div class="ac-row"><div class="ac-plat">Copilot</div><div class="ac-query">"Best reviewed heating and cooling company near Orlando FL"</div><div class="ac-tag miss">&#10005; NOT CITED</div></div>
+          <div class="ac-score"><b>&#9888; Visibility: 1 / 5 platforms</b><span>4 of 5 AI platforms do not mention this business when customers search.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ CONTACT ============================================ -->
+<style>
+#contact{background:#0a0e17}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem}
+.contact-info p{font-size:15px;color:#64748B;line-height:1.75}
+.contact-info a{color:#8B5CF6}
+.contact-form{
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;padding:2.5rem;
+}
+.form-group{margin-bottom:1.2rem}
+.form-group label{
+  display:block;font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:600;color:#94A3B8;margin-bottom:.4rem;
+}
+.form-group label span{color:#8B5CF6}
+.form-group input,.form-group textarea{
+  width:100%;padding:.75rem 1rem;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:#E2E8F0;font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;transition:border-color .25s;
+}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(139,92,246,.4)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#475569}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{
+  width:100%;padding:.85rem;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#8B5CF6,#A78BFA);
+  color:#0a0e17;font-family:'Space Grotesk',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(139,92,246,.25)}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+  <div class="container">
+    <div class="text-center">
+      <span class="eyebrow r">Get In Touch</span>
+      <h2 class="r">Start The <span class="glow">Conversation</span></h2>
+      <p class="lead r">Tell us about your business and visibility goals. We'll respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info r">
+        <h3 style="margin-bottom:1rem">Ready to be the business AI recommends?</h3>
+        <p>Whether you're looking for a free AI visibility audit or want to learn how FORNYX can put your business in front of every major AI platform &mdash; we're here to help.</p>
+        <p>Fill out the form and our team will get back to you within 24 hours with a personalized response.</p>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06)">
+          <p style="font-size:13px;color:#475569;margin-bottom:.4rem">Email us directly</p>
+          <a href="mailto:sales@fornyxai.com" style="font-size:15px;font-weight:600">sales@fornyxai.com</a>
+          <div style="margin-top:1rem">
+            <p style="font-size:13px;color:#475569;margin-bottom:.4rem">Follow us</p>
+            <a href="https://www.linkedin.com/company/fornyx/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-size:15px;font-weight:600;color:#8B5CF6"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form r" id="contactForm" onsubmit="return submitContact(event)">
+        <div class="form-group">
+          <label>Name <span>*</span></label>
+          <input type="text" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Email <span>*</span></label>
+          <input type="email" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" name="company" placeholder="Your company name">
+        </div>
+        <div class="form-group">
+          <label>Message <span>*</span></label>
+          <textarea name="message" placeholder="Tell us about your business and what you'd like to achieve with AI visibility..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ FAQ ============================================ -->
+<section id="faq">
+  <div class="container text-center">
+    <span class="eyebrow r">FAQ</span>
+    <h2 class="r">Common questions</h2>
+    <div class="faq-wrap" style="text-align:left">
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is Generative Engine Optimization?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>GEO optimizes your web presence so AI platforms &mdash; ChatGPT, Perplexity, Claude, Gemini, Copilot &mdash; cite and recommend your business by name when users ask relevant questions. Unlike SEO which targets Google rankings, GEO targets being named in AI-generated answers.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How is this different from SEO?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>SEO optimizes for Google rankings. GEO optimizes for AI-generated recommendations. No paid ads in AI results &mdash; only earned authority through structured data, content quality, and web presence. We complement SEO, not replace it.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How long until I see results?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>Most clients see measurable citation improvement within 60&ndash;90 days. Technical fixes like schema and robots.txt can show impact in the first month. We set a 90-day benchmark and track progress with hard evidence monthly.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do I need good SEO first?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>No. Many GEO actions work independently of Google ranking. Schema markup, crawler configuration, structured FAQ content, and directory citations all produce results regardless of current SEO status.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How do you measure success?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>Citation frequency &mdash; how often your business appears in AI responses for tracked queries. Monthly before/after screenshots, citation scores, platform breakdowns, and competitive comparisons. Visual proof, not abstract metrics.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is there a contract?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>No. Month-to-month. We recommend 90 days minimum but you can cancel anytime. Most clients stay because the monthly report makes ROI undeniable.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What's in the free audit?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>Your business + 3&ndash;5 queries run through ChatGPT, Perplexity, and Claude. Screenshots of every response. Who's cited, who's not, where the gaps are. Free, no obligation, delivered within 24 hours.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can AI actually drive customers?<div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div><div class="faq-a"><p>Yes. 39% of U.S. adults use AI for discovery. When AI names your business, that's a direct high-trust referral. No list of links to compare &mdash; AI picks for them. Being the pick is the new competitive advantage.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ FOOTER ============================================ -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="n-logo" style="margin-bottom:.5rem"><div class="n-mark"><svg viewBox="0 0 160 160" fill="none"><circle cx="80" cy="80" r="72" stroke="#8B5CF6" stroke-width="2" opacity=".35"/><circle cx="80" cy="80" r="54" stroke="#8B5CF6" stroke-width="2" opacity=".45"/><circle cx="80" cy="80" r="36" stroke="#A78BFA" stroke-width="2.5" opacity=".6"/><circle cx="80" cy="80" r="18" stroke="#A78BFA" stroke-width="2.5" opacity=".75"/><line x1="80" y1="6" x2="80" y2="154" stroke="#7C3AED" stroke-width="1" opacity=".15"/><line x1="6" y1="80" x2="154" y2="80" stroke="#7C3AED" stroke-width="1" opacity=".15"/><g class="radar-sweep"><line x1="80" y1="80" x2="80" y2="10" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="42" r="5" fill="#A78BFA" opacity=".85"/><circle cx="52" cy="60" r="4" fill="#8B5CF6" opacity=".75"/><circle cx="110" cy="95" r="3.5" fill="#7C3AED" opacity=".65"/><circle cx="80" cy="80" r="7" fill="#0a0e17" stroke="#8B5CF6" stroke-width="2.5"/><circle cx="80" cy="80" r="3" fill="#A78BFA"/></svg></div><span class="n-wordmark">FORNYX</span></div>
+        <p>Generative Engine Optimization for businesses that deserve to be found by AI.</p>
+      </div>
+      <div class="ft-col"><h4>Services</h4><ul><li><a href="#bento">AI Audit</a></li><li><a href="#bento">Content Optimization</a></li><li><a href="#bento">Citation Building</a></li><li><a href="#bento">Monthly Reporting</a></li></ul></div>
+      <div class="ft-col"><h4>Industries</h4><ul><li><a href="#verticals">Home Services</a></li><li><a href="#verticals">Healthcare</a></li><li><a href="#verticals">Legal</a></li><li><a href="#verticals">Restaurants</a></li></ul></div>
+      <div class="ft-col"><h4>Company</h4><ul><li><a href="#contact">Free Audit</a></li><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@fornyx.com">Contact</a></li></ul></div>
+    </div>
+    <div class="ft-bottom"><span>&copy; 2026 FORNYX. All rights reserved.</span><a href="https://www.linkedin.com/company/fornyx/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;color:#64748B;transition:color .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><span>Be the answer.</span></div>
+  </div>
+</footer>
+
+<!-- ============================================ JS ============================================ -->
+<script>
+// Reveal on scroll
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+// Nav scroll
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
+
+// Mobile nav close
+document.querySelectorAll('.n-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nLinks').classList.remove('active')));
+
+// Bento card mouse follow glow
+document.querySelectorAll('.bento-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+// Terminal typing animation
+const phrases=['fornyx optimize --start','Ready to be the answer? →'];
+let pi=0,ci=0,typing=true;
+function typeLoop(){
+  const el=document.getElementById('termType');
+  if(!el)return;
+  if(typing){
+    el.textContent=phrases[pi].slice(0,ci+1);
+    ci++;
+    if(ci>=phrases[pi].length){typing=false;setTimeout(typeLoop,2500);return}
+    setTimeout(typeLoop,60+Math.random()*40);
+  }else{
+    el.textContent=phrases[pi].slice(0,ci);
+    ci--;
+    if(ci<0){pi=(pi+1)%phrases.length;typing=true;setTimeout(typeLoop,400);return}
+    setTimeout(typeLoop,30);
+  }
+}
+setTimeout(typeLoop,2000);
+
+// Contact form — sends email via mailto
+function submitContact(e){
+  e.preventDefault();
+  const f=e.target;
+  const name=f.name.value;
+  const email=f.email.value;
+  const company=f.company.value||'Not provided';
+  const message=f.message.value;
+  const subject=encodeURIComponent('New Inquiry from '+name+(company!=='Not provided'?' at '+company:''));
+  const body=encodeURIComponent(
+    'Name: '+name+'\n'+
+    'Email: '+email+'\n'+
+    'Company: '+company+'\n\n'+
+    'Message:\n'+message
+  );
+  window.location.href='mailto:sales@fornyxai.com?subject='+subject+'&body='+body;
+  // Show confirmation
+  f.innerHTML='<div style="text-align:center;padding:2rem"><h3 style="color:#8B5CF6;margin-bottom:.5rem">Message Ready</h3><p style="color:#94A3B8;font-size:14px">Your email client should open with the message pre-filled. Send it and we\'ll respond within 24 hours.</p></div>';
+}
+</script>
+</body>
+</html>
